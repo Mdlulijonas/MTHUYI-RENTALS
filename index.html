@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mthuyi Rentals – Affordable Appliance Rentals South Africa</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #ffffff;
+            color: #1e1e1e;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- BUTTONS ----- */
+        .btn-gold {
+            display: inline-block;
+            background: #D4AF37;
+            color: #0A0F1A;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 14px 36px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.15s ease;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+        }
+        .btn-gold:hover {
+            background: #c4a030;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
+        }
+        .btn-gold i {
+            margin-right: 10px;
+        }
+
+        .btn-outline-gold {
+            display: inline-block;
+            background: transparent;
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: 2px solid #D4AF37;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .btn-outline-gold:hover {
+            background: #D4AF37;
+            color: #0A0F1A;
+        }
+
+        /* ----- NAV / HEADER ----- */
+        .site-header {
+            background: #0A0F1A;
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #D4AF37;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #0A0F1A;
+            flex-shrink: 0;
+            font-family: 'Georgia', serif;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-text .mthuyi {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        .logo-text .rentals {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #D4AF37;
+            letter-spacing: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-actions a {
+            color: #f0f0f0;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-actions a:hover {
+            color: #D4AF37;
+        }
+        .nav-actions .btn-gold {
+            padding: 10px 24px;
+            font-size: 0.95rem;
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            background: #0A0F1A;
+            padding: 60px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 70%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.02) 0px, rgba(212, 175, 55, 0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-logo {
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .hero-logo .big-m {
+            width: 90px;
+            height: 90px;
+            background: #D4AF37;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            font-weight: 900;
+            color: #0A0F1A;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.3);
+            margin-bottom: 12px;
+        }
+        .hero-logo .brand-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+        .hero-logo .brand-name span {
+            color: #D4AF37;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            max-width: 800px;
+            margin: 0 auto 16px;
+        }
+        .hero h1 .gold {
+            color: #D4AF37;
+        }
+        .hero p.sub {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 640px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+        }
+        .hero .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .hero .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px 48px;
+            margin-top: 12px;
+        }
+        .hero .trust-badges .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .hero .trust-badges .badge i {
+            color: #D4AF37;
+            font-size: 1.3rem;
+        }
+
+        /* ----- SECTION TITLES ----- */
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            color: #0A0F1A;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .section-title .gold {
+            color: #D4AF37;
+        }
+        .section-sub {
+            text-align: center;
+            color: #555;
+            max-width: 640px;
+            margin: 0 auto 40px;
+            font-size: 1.05rem;
+        }
+
+        /* ----- ABOUT (cards) ----- */
+        .about {
+            padding: 70px 0 60px;
+            background: #ffffff;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+        .about-card {
+            background: #F5F5F5;
+            padding: 32px 24px 28px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-bottom: 4px solid #D4AF37;
+        }
+        .about-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+        }
+        .about-card .icon {
+            font-size: 2.6rem;
+            color: #D4AF37;
+            margin-bottom: 14px;
+        }
+        .about-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0A0F1A;
+            margin-bottom: 8px;
+        }
+        .about-card p {
+            color: #444;
+            font-size: 0.98rem;
+        }
+
+        /* ----- INVENTORY ----- */
+        .inventory {
+            padding: 70px 0 60px;
+            background: #F5F5F5;
+        }
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+        }
+        .product-card .img-placeholder {
+            height: 200px;
+            background: #e8e4d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #0A0F1A;
+            font-weight: 300;
+            position: relative;
+        }
+        .product-card .img-placeholder .tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: #D4AF37;
+            color: #0A0F1A;
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .product-card .info {
+            padding: 20px 22px 24px;
+        }
+        .product-card .info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0A0F1A;
+            margin-bottom: 4px;
+        }
+        .product-card .info .desc {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+        .product-card .info .price-badge {
+            display: inline-block;
+            background: #0A0F1A;
+            color: #D4AF37;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+        .inventory .stock-note {
+            text-align: center;
+            margin-top: 36px;
+            color: #666;
+            font-size: 1rem;
+            background: #fff;
+            padding: 16px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            width: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e0e0e0;
+        }
+        .inventory .stock-note i {
+            color: #D4AF37;
+            margin-right: 8px;
+        }
+        .inventory .stock-note-wrap {
+            text-align: center;
+        }
+
+        /* ----- HOW IT WORKS ----- */
+        .how-it-works {
+            padding: 70px 0 60px;
+            background: #ffffff;
+        }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+            counter-reset: step;
+        }
+        .step {
+            text-align: center;
+            position: relative;
+            padding: 20px 12px;
+        }
+        .step .step-num {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #D4AF37;
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 4px;
+            font-family: 'Georgia', serif;
+        }
+        .step h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0A0F1A;
+            margin-bottom: 6px;
+        }
+        .step p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        .step .step-icon {
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 8px;
+        }
+
+        /* ----- CONTACT ----- */
+        .contact {
+            padding: 70px 0 60px;
+            background: #0A0F1A;
+            color: #ffffff;
+        }
+        .contact .section-title {
+            color: #ffffff;
+        }
+        .contact .section-sub {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .contact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 40px 36px;
+            border-radius: 28px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(2px);
+        }
+        .contact-box p.lead {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .contact-buttons .btn-gold {
+            min-width: 200px;
+            text-align: center;
+        }
+        .contact-buttons .btn-outline-gold {
+            min-width: 200px;
+            text-align: center;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        .contact-buttons .btn-outline-gold:hover {
+            background: #D4AF37;
+            color: #0A0F1A;
+            border-color: #D4AF37;
+        }
+        .contact .disclaimer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.45);
+            max-width: 500px;
+            margin: 16px auto 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 18px;
+        }
+
+        /* ----- FOOTER ----- */
+        .site-footer {
+            background: #070b14;
+            padding: 32px 0 28px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            text-align: center;
+        }
+        .site-footer .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .site-footer .copy {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+        .site-footer .copy .gold {
+            color: #D4AF37;
+        }
+        .site-footer .tagline {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .site-footer .footer-social {
+            display: flex;
+            gap: 18px;
+            margin-top: 4px;
+        }
+        .site-footer .footer-social a {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+        .site-footer .footer-social a:hover {
+            color: #D4AF37;
+        }
+
+        /* ----- REQUEST / PAYMENT MODAL (simple overlay) ----- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 15, 26, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #ffffff;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 28px;
+            padding: 36px 32px 32px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalFade 0.25s ease;
+        }
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-box .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+        .modal-box .close-modal:hover {
+            color: #0A0F1A;
+        }
+        .modal-box h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0A0F1A;
+            margin-bottom: 6px;
+        }
+        .modal-box p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 0.98rem;
+        }
+        .modal-box label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #0A0F1A;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .modal-box input,
+        .modal-box select,
+        .modal-box textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            transition: border 0.2s;
+            background: #fafafa;
+        }
+        .modal-box input:focus,
+        .modal-box select:focus,
+        .modal-box textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background: #ffffff;
+        }
+        .modal-box textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+        .modal-box .btn-gold {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 16px;
+        }
+        .modal-box .btn-gold i {
+            margin-right: 10px;
+        }
+        .modal-box .modal-footnote {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 12px;
+        }
+
+        /* ----- RESPONSIVE TWEAKS ----- */
+        @media (max-width: 700px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .nav-actions {
+                justify-content: center;
+                width: 100%;
+            }
+            .hero {
+                padding: 40px 0 60px;
+            }
+            .hero-logo .big-m {
+                width: 70px;
+                height: 70px;
+                font-size: 40px;
+            }
+            .hero-logo .brand-name {
+                font-size: 1.6rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p.sub {
+                font-size: 1rem;
+            }
+            .contact-box {
+                padding: 28px 20px;
+            }
+            .contact-buttons .btn-gold,
+            .contact-buttons .btn-outline-gold {
+                min-width: 160px;
+                width: 100%;
+            }
+            .modal-box {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero .trust-badges {
+                gap: 14px 24px;
+            }
+            .hero .trust-badges .badge {
+                font-size: 0.8rem;
+            }
+            .about-grid,
+            .inventory-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* small extra */
+        .text-gold {
+            color: #D4AF37;
+        }
+        .bg-gold-light {
+            background: rgba(212, 175, 55, 0.06);
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .inline-flex {
+            display: inline-flex;
+        }
+        .w-full {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo-block">
+                <div class="logo-icon">M</div>
+                <div class="logo-text">
+                    <span class="mthuyi">MTHUYI</span>
+                    <span class="rentals">RENTALS</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="#about">About</a>
+                <a href="#inventory">Appliances</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#contact" class="btn-gold" style="padding:10px 22px; font-size:0.9rem;">
+                    <i class="fas fa-whatsapp"></i> Contact
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-logo">
+                <div class="big-m">M</div>
+                <div class="brand-name">MTHUYI <span>RENTALS</span></div>
+            </div>
+
+            <h1>
+                Affordable <span class="gold">Appliance Rentals</span><br />
+                Made Easy
+            </h1>
+            <p class="sub">
+                Bar Fridges, Large Fridges &amp; Microwaves. Monthly Rentals. Delivered in South Africa.
+            </p>
+
+            <div class="cta-group">
+                <a href="https://wa.me/27000000000?text=Hi%20Mthuyi%20Rentals%2C%20I%27d%20like%20to%20check%20availability%20and%20rent%20an%20appliance." target="_blank" class="btn-gold">
+                    <i class="fab fa-whatsapp"></i> Check Availability on WhatsApp
+                </a>
+                <button class="btn-outline-gold" onclick="openRequestModal()">
+                    <i class="fas fa-pen"></i> Request via Website
+                </button>
+            </div>
+
+            <div class="trust-badges">
+                <span class="badge"><i class="fas fa-shield-alt"></i> Community Trusted</span>
+                <span class="badge"><i class="fas fa-hand-holding-usd"></i> Flexible Payment</span>
+                <span class="badge"><i class="fas fa-truck"></i> Local Delivery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span class="gold">Mthuyi Rentals</span>?</h2>
+            <p class="section-sub">Simple, transparent, and built for South African communities.</p>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="icon"><i class="fas fa-coins"></i></div>
+                    <h3>Affordable Monthly Rates</h3>
+                    <p>Pay less upfront, no big purchases. Rent what you need without breaking the bank.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon"><i class="fas fa-comments"></i></div>
+                    <h3>Fast Community Service</h3>
+                    <p>Available via WhatsApp &amp; Call. Real people, real responses, no bots.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Flexible Terms</h3>
+                    <p>Rent for 1 month, 3 months, or 6+ months. You choose the duration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INVENTORY ===== -->
+    <section class="inventory" id="inventory">
+        <div class="container">
+            <h2 class="section-title">Current <span class="gold">Appliances</span> Available</h2>
+            <p class="section-sub">Quality appliances ready for rental. Stock moves fast.</p>
+
+            <div class="inventory-grid">
+                <!-- Bar Fridge -->
+                <div class="product-card">
+                    <div class="img-placeholder" style="background:#ded9cc;">
+                        <span style="font-size:4.5rem;">🧊</span>
+                        <span class="tag">Popular</span>
+                    </div>
+                    <div class="info">
+                        <h3>Bar Fridge</h3>
+                        <p class="desc">Perfect for rooms, studios &amp; small spaces. Compact and efficient.</p>
+                        <span class="price-badge">from R 249 / mo</span>
+                    </div>
+                </div>
+
+                <!-- Large Fridge -->
+                <div class="product-card">
+                    <div class="img-placeholder" style="background:#d6d0c0;">
+                        <span style="font-size:4.5rem;">❄️</span>
+                        <span class="tag">Family</span>
+                    </div>
+                    <div class="info">
+                        <h3>Large Fridge</h3>
+                        <p class="desc">Family size, energy efficient. Plenty of space for all your groceries.</p>
+                        <span class="price-badge">from R 449 / mo</span>
+                    </div>
+                </div>
+
+                <!-- Microwave -->
+                <div class="product-card">
+                    <div class="img-placeholder" style="background:#e0dbd0;">
+                        <span style="font-size:4.5rem;">🍲</span>
+                        <span class="tag">Quick</span>
+                    </div>
+                    <div class="info">
+                        <h3>Microwave</h3>
+                        <p class="desc">Cook &amp; heat with ease. Perfect for quick meals and defrosting.</p>
+                        <span class="price-badge">from R 149 / mo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stock-note-wrap">
+                <div class="stock-note">
+                    <i class="fas fa-sync-alt"></i> Availability fluctuates quickly. Contact us to confirm stock.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It <span class="gold">Works</span></h2>
+            <p class="section-sub">Four simple steps to get your appliance delivered.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-comment-dots"></i></div>
+                    <div class="step-num">1</div>
+                    <h4>Message Us</h4>
+                    <p>Reach out on WhatsApp or call to tell us what you need.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-archive"></i></div>
+                    <div class="step-num">2</div>
+                    <h4>Choose Your Appliance</h4>
+                    <p>Pick from our available bar fridges, large fridges, or microwaves.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="step-num">3</div>
+                    <h4>Agree Terms</h4>
+                    <p>Decide on rental duration, delivery date, and payment plan.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-truck"></i></div>
+                    <div class="step-num">4</div>
+                    <h4>Get Delivered</h4>
+                    <p>We deliver to your door. Start using your appliance today.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to <span class="gold">Rent</span>?</h2>
+            <p class="section-sub">Because we're peer-to-peer, stock moves fast. Reach out directly to book.</p>
+
+            <div class="contact-box">
+                <p class="lead">
+                    <i class="fas fa-whatsapp" style="color:#D4AF37;margin-right:8px;"></i>
+                    Fastest response via WhatsApp. Or give us a call.
+                </p>
+
+                <div class="contact-buttons">
+                    <a href="https://wa.me/27000000000?text=Hi%20Mthuyi%20Rentals%2C%20I%27d%20like%20to%20rent%20an%20appliance." target="_blank" class="btn-gold">
+                        <i class="fab fa-whatsapp"></i> WhatsApp: 000
+                    </a>
+                    <a href="tel:+27000000000" class="btn-outline-gold">
+                        <i class="fas fa-phone-alt"></i> Call: 000
+                    </a>
+                </div>
+
+                <div style="text-align:center;margin:12px 0 6px;">
+                    <button class="btn-outline-gold" onclick="openRequestModal()" style="border-color:rgba(255,255,255,0.3);color:#fff;">
+                        <i class="fas fa-pen"></i> Request via Website
+                    </button>
+                </div>
+
+                <div class="disclaimer">
+                    Informal P2P rentals. Terms negotiated directly with operator.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="copy">
+                Mthuyi Rentals &copy; 2026 &nbsp;|&nbsp; <span class="gold">Proudly serving South African communities</span>
+            </div>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="tagline">Affordable appliances. Community trusted.</div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL (Request / Payment) ===== -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeRequestModal()">&times;</button>
+            <h2>Request an Appliance</h2>
+            <p>Fill in your details and we'll get back to you within hours.</p>
+
+            <form id="requestForm" onsubmit="handleRequestSubmit(event)">
+                <label for="reqName">Full Name</label>
+                <input type="text" id="reqName" placeholder="e.g. Thabo Mokoena" required />
+
+                <label for="reqPhone">Phone Number</label>
+                <input type="tel" id="reqPhone" placeholder="e.g. 082 123 4567" required />
+
+                <label for="reqAppliance">Appliance Interested In</label>
+                <select id="reqAppliance" required>
+                    <option value="">Select an appliance...</option>
+                    <option value="Bar Fridge">Bar Fridge</option>
+                    <option value="Large Fridge">Large Fridge</option>
+                    <option value="Microwave">Microwave</option>
+                    <option value="Not sure">Not sure — tell me more</option>
+                </select>
+
+                <label for="reqMessage">Message (optional)</label>
+                <textarea id="reqMessage" placeholder="Any special requests or questions?"></textarea>
+
+                <button type="submit" class="btn-gold">
+                    <i class="fas fa-paper-plane"></i> Send Request
+                </button>
+                <div class="modal-footnote">
+                    <i class="fas fa-lock" style="margin-right:6px;"></i> We'll respond via WhatsApp or call.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ----- MODAL CONTROLS -----
+        function openRequestModal() {
+            document.getElementById('requestModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRequestModal() {
+            document.getElementById('requestModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('requestModal').addEventListener('click', function(e) {
+            if (e.target === this) closeRequestModal();
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeRequestModal();
+        });
+
+        // ----- FORM SUBMIT (simulated) -----
+        function handleRequestSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('reqName').value.trim();
+            const phone = document.getElementById('reqPhone').value.trim();
+            const appliance = document.getElementById('reqAppliance').value;
+            const message = document.getElementById('reqMessage').value.trim();
+
+            if (!name || !phone || !appliance) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Build a WhatsApp message with the request details
+            const waMsg = `Hi Mthuyi Rentals,%0A%0A*New Request via Website*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Appliance:* ${encodeURIComponent(appliance)}%0A*Message:* ${encodeURIComponent(message || 'None')}`;
+
+            // Open WhatsApp with the pre-filled message
+            window.open(`https://wa.me/27000000000?text=${waMsg}`, '_blank');
+
+            // Also show a friendly confirmation
+            alert('Request sent! We will contact you shortly via WhatsApp or call.');
+
+            // Reset form and close modal
+            document.getElementById('requestForm').reset();
+            closeRequestModal();
+        }
+
+        // ----- SMOOTH SCROLL FOR NAV LINKS -----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
